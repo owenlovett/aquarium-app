@@ -1,0 +1,26 @@
+# Local development database. Values come from .env (see .env.example).
+name: aquarium
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Copy .env.example to .env first}
+      POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      # 127.0.0.1 keeps the database unreachable from other devices on the network.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # PostgreSQL 18 keeps its data in a subfolder here (older versions used .../data).
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # -h checks the network connection the app uses. Without it, the temporary server that
+      # runs during first-time setup would count as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
