@@ -13,10 +13,10 @@ Shared by Claude Code, Astra (Codex) and Owen. Read this at the start of every s
 ## Current state
 - **Milestone:** 1, plumbing then auth
 - **Plan:** final. The one review round is finished.
-- **Active branch:** none
-- **Whose turn:** Claude Code
-- **Next task:** build the Spring Boot skeleton + Docker Postgres + Flyway on `feature/backend-skeleton`.
-- **Blocked on:** nothing
+- **Active branch:** `feature/backend-skeleton`, finished and ready for a pull request
+- **Whose turn:** Owen opens the pull request, Astra reviews it, Owen merges it
+- **Next task:** after the merge, Claude Code sets up GitHub Actions to run the backend tests, on `feature/ci`
+- **Blocked on:** the merge
 
 ## Entry template
 ```
@@ -31,6 +31,15 @@ Shared by Claude Code, Astra (Codex) and Owen. Read this at the start of every s
 ```
 
 ## Log
+
+### 2026-12-22 | Claude Code | feature/backend-skeleton | PR not opened yet
+**Status:** done
+**Changed:** the public GitHub repo exists. The backend (Spring Boot 4.2.1, Java 25) starts, connects to PostgreSQL 18 in Docker and creates the `users` table through Flyway. The README explains how to run it.
+**Why:** the first migration has only `users`, because tanks and the dev user belong to the tanks CRUD task. The database itself rejects duplicate and uppercase emails, so no code path can skip those rules. The backend looks for `.env` in the folder it's started from and in that folder's parent, so it can start from the repo root or from `backend/`.
+**Tested:** `.\mvnw.cmd test` in `backend/`: 4 tests, 0 failures, run without a `.env`. Also started the app from both folders against the Docker database: Flyway applied V1, and the server answered on its port (404, no endpoints yet).
+**Known issues:** Mockito, which comes with Spring Boot's test starters, prints a Java agent warning during tests. It's harmless on Java 25.
+**Next:** Owen opens the pull request and Astra reviews it
+**Questions for Owen:** none
 
 ### 2026-12-22 | Claude Code | plan review, no branch
 **Status:** done
