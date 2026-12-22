@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: aquarium
+  config:
+    # Spring Boot doesn't read .env by itself. Two paths, because the app may be started
+    # from the repo root (IntelliJ) or from backend/ (Maven). Real environment variables win.
+    import:
+      - "optional:file:.env[.properties]"
+      - "optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      # Flyway changes the schema; Hibernate only checks that the entities match it.
+      ddl-auto: validate
+    # Close the database session when the service layer is done, not after the response is written.
+    open-in-view: false
