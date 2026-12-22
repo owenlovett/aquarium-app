@@ -3,10 +3,11 @@ spring:
     name: aquarium
   config:
     # Spring Boot doesn't read .env by itself. Two paths, because the app may be started
-    # from the repo root (IntelliJ) or from backend/ (Maven). Real environment variables win.
+    # from the repo root (IntelliJ) or from backend/ (Maven). The last file wins, so the
+    # current folder comes last. Real environment variables beat both.
     import:
-      - "optional:file:.env[.properties]"
       - "optional:file:../.env[.properties]"
+      - "optional:file:.env[.properties]"
   datasource:
     url: jdbc:postgresql://localhost:5433/${POSTGRES_DB}
     username: ${POSTGRES_USER}
